@@ -4,16 +4,15 @@ const groupId = 371493428;
 const newRank = 200;
 
 export default async function handler(req, res) {
-  // Allow only POST requests
+  // Only allow POST
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  // Get userid from query or body
   const userId = req.query.userid || req.body?.userid;
 
-  // Cookie comes from Vercel env
-  const cookie = process.env.COOKIE;
+  // Get cookie from environment variable
+  let cookie = process.env.COOKIE;
 
   if (!userId) {
     return res.status(400).json({ error: "Missing userid" });
@@ -23,6 +22,15 @@ export default async function handler(req, res) {
     return res
       .status(500)
       .json({ error: "Server missing COOKIE env variable" });
+  }
+
+  // Remove Roblox warning text if present
+  const warningPrefix = "_|WARNING:";
+  if (cookie.startsWith(warningPrefix)) {
+    const parts = cookie.split("|_");
+    if (parts.length > 1) {
+      cookie = "|_" + parts[parts.length - 1]; // Keep only the last token part
+    }
   }
 
   try {
