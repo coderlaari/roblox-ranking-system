@@ -1,0 +1,15 @@
+{
+  "name": "roblox-ranking-system",
+  "version": "1.0.0",
+  "main": "rank-player.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "noblox.js": "^6.2.0"
+  }
+}
