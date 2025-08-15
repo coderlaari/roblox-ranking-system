@@ -4,17 +4,25 @@ const groupId = 371493428;
 const newRank = 200;
 
 export default async function handler(req, res) {
-  // Only allow GET or POST
-  if (req.method !== "GET" && req.method !== "POST") {
+  // Allow only POST requests
+  if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  // Get userid & cookie from query or body
+  // Get userid from query or body
   const userId = req.query.userid || req.body?.userid;
-  const cookie = req.query.cookie || req.body?.cookie;
 
-  if (!userId || !cookie) {
-    return res.status(400).json({ error: "Missing userid or cookie" });
+  // Cookie comes from Vercel env
+  const cookie = process.env.COOKIE;
+
+  if (!userId) {
+    return res.status(400).json({ error: "Missing userid" });
+  }
+
+  if (!cookie) {
+    return res
+      .status(500)
+      .json({ error: "Server missing COOKIE env variable" });
   }
 
   try {
